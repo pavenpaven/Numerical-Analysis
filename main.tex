@@ -15,16 +15,16 @@ T(t) = T_{omg} + (T_0 - T_{omg})e^{-\beta t}
 \]
 Vi kan skriva om ekvationen till nedan så att den blir linjär i \(\beta\)
 \begin{align*}
-  ln(T(t) - T_{omg}) &= ln(T_0 - T_{omg}) - \beta t \\
-\iff ln(\frac{T_0 - T_{omg}}{T(t) - T_{omg}})  &=  \beta t 
+  \ln(T(t) - T_{omg}) &= \ln(T_0 - T_{omg}) - \beta t \\
+\iff \ln(\frac{T_0 - T_{omg}}{T(t) - T_{omg}})  &=  \beta t 
 \end{align*}
 Så vi kan alltså skriva problemet som att minimera följande
 \begin{align*}
   \left \lVert \begin{bmatrix}
-    ln(\frac{T_0 - T_{omg}}{T_1 - T_{omg}}) \\
-    ln(\frac{T_0 - T_{omg}}{T_2 - T_{omg}}) \\
+    \ln(T_0 - T_{omg}) - \ln(T_1 - T_{omg}) \\
+    \ln(T_0 - T_{omg}) - \ln(T_2 - T_{omg}) \\
     \vdots \\
-    ln(\frac{T_0 - T_{omg}}{T_n - T_{omg}})
+    \ln(T_0 - T_{omg}) - \ln(T_n - T_{omg})
   \end{bmatrix} -
   \beta
   \begin{bmatrix}
@@ -39,4 +39,27 @@ Vi använde python kommandot ln.lstsq och fick \(\beta \approx 0.0092\).
 \begin{figure}
   \includegraphics[width=\linewidth]{Figures/Figure_1.png}
 \end{figure}
+
+\section{Uppgift 2 anpassa till potensfunktion}
+\begin{align*}
+  y &= ax^b \\
+\iff \ln y &= \ln a + b \ln x
+\end{align*}
+Vi kan alltså skriva om ursprungs ekvationen så att den blir linjär i \(\ln a\) och \(b\).
+
+\subsection{Uppgifter}
+\begin{itemize}
+\item opt.minimize minimerar det absoluta felet och least squares minimerar det relativa felet. Det är inte uppenbart vilken som är bäst och det kan nog bero på tillämpning men givet att mätdatan är likformigt fördelade i log skala så är.
+\end{itemize}
+
+\begin{figure} \label{figure2}
+  \includegraphics[width=\linewidth]{Figures/Figure_2.png}
+\end{figure}
+
+\begin{figure} \label{figure3}
+  \includegraphics[width=\linewidth]{Figures/Figure_3.png}
+  \caption{Log skala}
+\end{figure}
+
+
 \end{document}
