@@ -1,10 +1,42 @@
 \documentclass{article}
 
-\usepackage{amsmath, amsthm, amssymb}
+
+\usepackage{amsmath, amsthm, amssymb, graphicx}
 \author{Mattias Burman}
 \title{Numerisk analys lab 2}
 
+\begin{document}
+
 \section{Uppgift 1 Greve}
 I denna uppgift approximerar vi värmeutvecklingen från mätadata i ett experiment.
+Vi använder oss av Newtons avsvalningslag som modell och får därmed sambandet:
+\[
+T(t) = T_{omg} + (T_0 - T_{omg})e^{-\beta t}
+\]
+Vi kan skriva om ekvationen till nedan så att den blir linjär i \(\beta\)
+\begin{align*}
+  ln(T(t) - T_{omg}) &= ln(T_0 - T_{omg}) - \beta t \\
+\iff ln(\frac{T_0 - T_{omg}}{T(t) - T_{omg}})  &=  \beta t 
+\end{align*}
+Så vi kan alltså skriva problemet som att minimera följande
+\begin{align*}
+  \left \lVert \begin{bmatrix}
+    ln(\frac{T_0 - T_{omg}}{T_1 - T_{omg}}) \\
+    ln(\frac{T_0 - T_{omg}}{T_2 - T_{omg}}) \\
+    \vdots \\
+    ln(\frac{T_0 - T_{omg}}{T_n - T_{omg}})
+  \end{bmatrix} -
+  \beta
+  \begin{bmatrix}
+    t_1 \\
+    t_2 \\
+    \vdots \\
+    t_n
+  \end{bmatrix} \right \rVert_2
+\end{align*}
 
+Vi använde python kommandot ln.lstsq och fick \(\beta \approx 0.0092\).
+\begin{figure}
+  \includegraphics[width=\linewidth]{Figures/Figure_1.png}
+\end{figure}
 \end{document}
