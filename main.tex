@@ -20,24 +20,25 @@ Vi kan skriva om ekvationen till nedan så att den blir linjär i \(\beta\)
 \end{align*}
 Så vi kan alltså skriva problemet som att minimera följande
 \begin{align*}
-  \left \lVert \begin{bmatrix}
+  \left \lVert \begin{pmatrix}
     \ln(T_0 - T_{omg}) - \ln(T_1 - T_{omg}) \\
     \ln(T_0 - T_{omg}) - \ln(T_2 - T_{omg}) \\
     \vdots \\
     \ln(T_0 - T_{omg}) - \ln(T_n - T_{omg})
-  \end{bmatrix} -
+  \end{pmatrix} -
   \beta
-  \begin{bmatrix}
+  \begin{pmatrix}
     t_1 \\
     t_2 \\
     \vdots \\
     t_n
-  \end{bmatrix} \right \rVert_2
+  \end{pmatrix} \right \rVert_2
 \end{align*}
 
 Vi använde python kommandot ln.lstsq och fick \(\beta \approx 0.0092\).
 \begin{figure}
   \includegraphics[width=\linewidth]{Figures/Figure_1.png}
+  \caption{Mätdata från nerkylning och olika anpassningar efter newtons avkylningslag}
 \end{figure}
 
 \section{Uppgift 2 anpassa till potensfunktion}
@@ -49,11 +50,12 @@ Vi kan alltså skriva om ursprungs ekvationen så att den blir linjär i \(\ln a
 
 \subsection{Uppgifter}
 \begin{itemize}
-\item opt.minimize minimerar det absoluta felet och least squares minimerar det relativa felet. Det är inte uppenbart vilken som är bäst och det kan nog bero på tillämpning men givet att mätdatan är likformigt fördelade i log skala så är.
+\item opt.minimize minimerar det absoluta felet och least squares minimerar det relativa felet. Det är inte uppenbart vilken som är bäst och det kan nog bero på tillämpning men givet att mätdatan är likformigt fördelade i log skala så är. 
 \end{itemize}
 
 \begin{figure} \label{figure2}
   \includegraphics[width=\linewidth]{Figures/Figure_2.png}
+  \caption{I vanlig skala}
 \end{figure}
 
 \begin{figure} \label{figure3}
@@ -61,5 +63,36 @@ Vi kan alltså skriva om ursprungs ekvationen så att den blir linjär i \(\ln a
   \caption{Log skala}
 \end{figure}
 
+\section{System av icke-linjära ekvationer}
+Det finns två situationer antingen ligger de tre sändarna på en linje eller så gör de inte det. Skärningen mellan två av sfärena \(A, B\) är en cirkel*. Mittpunkterna av \(A\) och \(B\) är på normallinjen till ytan som cirkeln ligger på och som går genom mittpunken av cirkeln. Snittet mellan den sista sfären och cirklen är samma som snitt av sfären, ytan som cikeln ligger på och cirkeln. Snittet en sfär och en yta är en cirkel* så \(A \cap B \cap C\) är antingen en sfär om \(A = B = C\), en cirkel eller punkt om mittpunkterna av \(A\), \(B\) och \(C\) ligger på en linje, två punkter eller en punkt annars.
+\begin{equation}
+  \left \{ \begin{aligned}
+    r_1^2 &= (x_1 - p_1)^2 + (y_1 - p_2)^2 + (z_1 - p_3)^2 \\
+    r_2^2 &= (x_2 - p_1)^2 + (y_2 - p_2)^2 + (z_2 - p_3)^2 \\
+    r_3^2 &= (x_3 - p_1)^2 + (y_3 - p_2)^2 + (z_3 - p_3)^2 
+  \end{aligned} \right
+\end{equation}
+
+\begin{equation}
+  \left
+  \begin{aligned}
+    f(p) &=
+    \begin{pmatrix}
+      (x_1 - p_1)^2 + (y_1 - p_2)^2 + (z_1 - p_3)^2 - r_1^2 \\
+      (x_2 - p_1)^2 + (y_2 - p_2)^2 + (z_2 - p_3)^2 - r_2^2 \\
+      (x_3 - p_1)^2 + (y_3 - p_2)^2 + (z_3 - p_3)^2 - r_3^2 
+    \end{pmatrix} 
+  \end{aligned}
+  \right
+\end{equation}
+
+\begin{equation}
+  J(p) =
+  -2\begin{pmatrix}
+    x_1 - p_1 & y_1 - p_2 & z_1 - p_3 \\
+    x_2 - p_1 & y_2 - p_2 & z_2 - p_3 \\
+    x_3 - p_1 & y_3 - p_2 & z_3 - p_3
+  \end{pmatrix}
+\end{equation}
 
 \end{document}

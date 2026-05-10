@@ -18,9 +18,9 @@ b_min = val[1]
 
 if __name__ == "__main__":
     save = len(sys.argv) > 1 and sys.argv[1] == "save"
-    
-    plt.plot(x, y, ".k", label="Data punkter")
+
     xs = np.linspace(x[0], x[-1])
+    plt.plot(x, y, ".k", label="Data punkter")
     plt.plot(xs, a_lstsq*xs**b_lstsq, label="least squares")
     plt.plot(xs, a_min*xs**b_min, label="opt.minimize")
     plt.legend()
@@ -30,11 +30,9 @@ if __name__ == "__main__":
     else:
         plt.show()
     
-
-    xs_log = np.linspace(np.log(x[0]), np.log(x[-1]))
-    plt.plot(np.log(x),  np.log(y), ".k", label="Data punkter i log skala")
-    plt.plot(xs_log, np.log(a_lstsq) + xs_log*b_lstsq, label="least squares i log skala")
-    plt.plot(xs_log, np.log(a_min) + xs_log*b_min, label="opt.minimize i log skala")
+    plt.loglog(x, y, ".k",              label="Data punkter i loglog")
+    plt.loglog(xs, a_lstsq*xs**b_lstsq, label="Least squares i loglog")
+    plt.loglog(xs, a_min*xs**b_min,     label="opt.minimize i loglog")
     plt.legend()
     if save:
         plt.savefig("Figures/Figure_3.png")
