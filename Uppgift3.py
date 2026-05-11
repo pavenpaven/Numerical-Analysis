@@ -24,10 +24,12 @@ def newton(p):
 
 def print_newton(p):
     (res, iters) = newton(p)
-    print(f"Newton with initial guess {[round(i, 3) for i in p]} gave result:\n{res} in {iters} iterations")
+    print(f"Newton with initial guess {[float(i) for i in p]} gave {res} in {iters} iterations")
 
 print_newton(np.array([0, 0, 0]))
 print_newton(np.array([1, 1, 1]))
 print_newton(np.array([0.3407007110432360, 0.3907070706849901, 0.4758069306448354]))
 
+print("Medelvärdet av de två lösningarna:")
+print((newton(np.array([0,0,0]))[0] + newton(np.array([1,1,1]))[0])/2)
     

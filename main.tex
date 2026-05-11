@@ -1,7 +1,7 @@
 \documentclass{article}
 
 
-\usepackage{amsmath, amsthm, amssymb, graphicx}
+\usepackage{amsmath, amsthm, amssymb, amsfonts, graphicx}
 \author{Mattias Burman}
 \title{Numerisk analys lab 2}
 
@@ -94,5 +94,9 @@ Det finns två situationer antingen ligger de tre sändarna på en linje eller s
     x_3 - p_1 & y_3 - p_2 & z_3 - p_3
   \end{pmatrix}
 \end{equation}
+
+\begin{itemize}
+\item Den tredje punkten är väldigt nära mittpunkten av de två nollställena. Betrakta funktionen \(\varphi: \mathbb{R}^3 \to \mathbb{R}^3\) som speglar en punkt genom det (unika planet) som går genom alla sändare. \(\varphi\) preserverar avstånden till alla sändare så \(f(p) = f(\varphi(p))\). Då antalet iterationer det krävs för att komma inom \(\varepsilon\) från ett nollställe till \(f\) är en funktion av \(f\). Får vi att en punkt på planet som går genom alla sändare inte kan konvergera till någon av nollställena till \(f\). Den tredje punkten är nära att ligga på planet eller ligger på planet fast numeriska fel gör så att den konvergerar ändå fast då långsamt.
+\end{itemize}
 
 \end{document}

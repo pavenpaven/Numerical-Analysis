@@ -16,6 +16,10 @@ val = opt.minimize(lambda v: ln.norm(v[0]*x**v[1] - y), np.array([1,1])).x
 a_min = val[0]
 b_min = val[1]
 
+val = opt.minimize(lambda v: ln.norm(v[0]*x**v[1]/y - 1), np.array([1,1])).x
+a_min_rel = val[0]
+b_min_rel = val[1]
+
 if __name__ == "__main__":
     save = len(sys.argv) > 1 and sys.argv[1] == "save"
 
@@ -23,6 +27,7 @@ if __name__ == "__main__":
     plt.plot(x, y, ".k", label="Data punkter")
     plt.plot(xs, a_lstsq*xs**b_lstsq, label="least squares")
     plt.plot(xs, a_min*xs**b_min, label="opt.minimize")
+    plt.plot(xs, a_min_rel*xs**b_min_rel, label="opt.minimize relativ")
     plt.legend()
     if save:
         plt.savefig("Figures/Figure_2.png")
@@ -30,9 +35,10 @@ if __name__ == "__main__":
     else:
         plt.show()
     
-    plt.loglog(x, y, ".k",              label="Data punkter i loglog")
-    plt.loglog(xs, a_lstsq*xs**b_lstsq, label="Least squares i loglog")
-    plt.loglog(xs, a_min*xs**b_min,     label="opt.minimize i loglog")
+    plt.loglog(x, y, ".k",                  label="Data punkter i loglog")
+    plt.loglog(xs, a_lstsq*xs**b_lstsq,     label="Least squares i loglog")
+    plt.loglog(xs, a_min*xs**b_min,         label="opt.minimize i loglog")
+    plt.loglog(xs, a_min_rel*xs**b_min_rel, label="opt.minimize relativ i loglog")
     plt.legend()
     if save:
         plt.savefig("Figures/Figure_3.png")
