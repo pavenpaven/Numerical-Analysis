@@ -1,13 +1,14 @@
 \documentclass{article}
 
 
-\usepackage{amsmath, amsthm, amssymb, amsfonts, graphicx}
+\usepackage{amsmath, amsthm, amssymb, amsfonts, graphicx, gensymb}
 \author{Mattias Burman}
 \title{Numerisk analys lab 2}
 
 \begin{document}
 
-\section{Uppgift 1 Greve}
+\section{Minsta kvadrat problem}
+
 I denna uppgift approximerar vi värmeutvecklingen från mätadata i ett experiment.
 Vi använder oss av Newtons avsvalningslag som modell och får därmed sambandet:
 \[
@@ -34,45 +35,59 @@ Så vi kan alltså skriva problemet som att minimera följande
     t_n
   \end{pmatrix} \right \rVert_2
 \end{align*}
+\newline
+\begin{itemize}
+\item I första metoden använde python kommandot ln.lstsq och fick \(\beta \approx 0.0092\).
+\item I andra  metoden använde vi opt.minimize och  fick \(\beta \approx 0.0094\)
+\item I tredje metoden anpassade vi både \(\beta\) och \(T_{omg}\) med opt.minimize och fick \(\beta \approx 0.046, T_{omg} \approx 110 \degree F\).
+\end{itemize}
+Se figur \ref{fig:greve} för plot. Kanske inte förvånande passar den tredje metoden bäst på data punkterna, men det gäller alltid att om man adderar fler parametrar till en modell så passar den bättre till punkter. Då första och andra metoden var rätt så dåligt anpassade till datan är antingen det ursprungliga värdet \(T_{omg} = 60 \degree F\) fel eller så stämmer newtons avsvalningslag dåligt i detta fallet.
 
-Vi använde python kommandot ln.lstsq och fick \(\beta \approx 0.0092\).
-\begin{figure}
+\begin{figure}[h!]
   \includegraphics[width=\linewidth]{Figures/Figure_1.png}
   \caption{Mätdata från nerkylning och olika anpassningar efter newtons avkylningslag}
+  \label{fig:greve}
 \end{figure}
 
-\section{Uppgift 2 anpassa till potensfunktion}
+\section{Anpassning till potensfunktion}
+Vi ska anpassa en mängd data punkter till en potenslag.
 \begin{align*}
   y &= ax^b \\
 \iff \ln y &= \ln a + b \ln x
 \end{align*}
 Vi kan alltså skriva om ursprungs ekvationen så att den blir linjär i \(\ln a\) och \(b\).
 
-\subsection{Uppgifter}
 \begin{itemize}
-\item opt.minimize minimerar det absoluta felet och least squares minimerar det relativa felet. Det är inte uppenbart vilken som är bäst och det kan nog bero på tillämpning men givet att mätdatan är likformigt fördelade i log skala så är. 
+\item opt.minimize minimerar det absoluta felet och man kan se least squares och tredje metoden som att de minimerar det relativa felet. Det är inte uppenbart vilken som är bäst och det kan nog bero på tillämpning men givet att mätdatan är likformigt fördelade i log skala så är nog (2) och (3) bäst. Se figur \ref{fig:loglog} och \ref{fig:absolut}.
+\item Anpassningarna är plottade i loglog i figur \ref{fig:loglog}. Vi har även plottat i vanlig skala då man ser bättre att funktionerna optimerar olika problem (se figur \ref{fig:absolut}).
+\item Vi fick residualer ungfär \(0.57\) för least squares, \(949\) för absolut opt.minimize och \(0.44\) för relativ opt.minimize.
+\item Dessa residualer är inte jämförbara då de mäter olika saker man hade kunnat räkna ut residulen för den aspekten man bryr sig om. Så nej.
 \end{itemize}
 
 \begin{figure} \label{figure2}
   \includegraphics[width=\linewidth]{Figures/Figure_2.png}
   \caption{I vanlig skala}
+  \label{fig:absolut}
 \end{figure}
 
 \begin{figure} \label{figure3}
   \includegraphics[width=\linewidth]{Figures/Figure_3.png}
   \caption{Log skala}
+  \label{fig:loglog}
 \end{figure}
 
 \section{System av icke-linjära ekvationer}
-Det finns två situationer antingen ligger de tre sändarna på en linje eller så gör de inte det. Skärningen mellan två av sfärena \(A, B\) är en cirkel*. Mittpunkterna av \(A\) och \(B\) är på normallinjen till ytan som cirkeln ligger på och som går genom mittpunken av cirkeln. Snittet mellan den sista sfären och cirklen är samma som snitt av sfären, ytan som cikeln ligger på och cirkeln. Snittet en sfär och en yta är en cirkel* så \(A \cap B \cap C\) är antingen en sfär om \(A = B = C\), en cirkel eller punkt om mittpunkterna av \(A\), \(B\) och \(C\) ligger på en linje, två punkter eller en punkt annars.
+\textbf{Fråga 1:} \newline
+Det finns två situationer antingen ligger de tre sändarna på en linje eller så gör de inte det. Skärningen mellan två av sfärena \(A, B\) är en cirkel*. Mittpunkterna av \(A\) och \(B\) är på normallinjen till ytan som cirkeln ligger på och som går genom mittpunken av cirkeln. Snittet mellan den sista sfären och cirklen är samma som snitt av sfären, ytan som cikeln ligger på och cirkeln. Snittet en sfär och en yta är en cirkel* så \(A \cap B \cap C\) är antingen en sfär om \(A = B = C\), en cirkel eller punkt om mittpunkterna av \(A\), \(B\) och \(C\) ligger på en linje, två punkter eller en punkt annars. \newline
+\textbf{Fråga 2:} \newline
 \begin{equation}
   \left \{ \begin{aligned}
     r_1^2 &= (x_1 - p_1)^2 + (y_1 - p_2)^2 + (z_1 - p_3)^2 \\
     r_2^2 &= (x_2 - p_1)^2 + (y_2 - p_2)^2 + (z_2 - p_3)^2 \\
     r_3^2 &= (x_3 - p_1)^2 + (y_3 - p_2)^2 + (z_3 - p_3)^2 
   \end{aligned} \right
-\end{equation}
-
+\end{equation}\newline
+\textbf{Fråga 3:} \newline
 \begin{equation}
   \left
   \begin{aligned}
@@ -96,7 +111,17 @@ Det finns två situationer antingen ligger de tre sändarna på en linje eller s
 \end{equation}
 
 \begin{itemize}
-\item Den tredje punkten är väldigt nära mittpunkten av de två nollställena. Betrakta funktionen \(\varphi: \mathbb{R}^3 \to \mathbb{R}^3\) som speglar en punkt genom det (unika planet) som går genom alla sändare. \(\varphi\) preserverar avstånden till alla sändare så \(f(p) = f(\varphi(p))\). Då antalet iterationer det krävs för att komma inom \(\varepsilon\) från ett nollställe till \(f\) är en funktion av \(f\). Får vi att en punkt på planet som går genom alla sändare inte kan konvergera till någon av nollställena till \(f\). Den tredje punkten är nära att ligga på planet eller ligger på planet fast numeriska fel gör så att den konvergerar ändå fast då långsamt.
+\item Se kod.
+\item Se kod.
+\item När vi kör newton får vi
+\begin{align*}
+  (0,0,0) &\Rightarrow (0.07285\ldots, 0.08208\ldots, 0.26977\ldots) \\
+  (1,1,1) &\Rightarrow (0.6085\ldots, 0.6993\ldots, 0.6818\ldots) \\
+  (0.3407\ldots, 0.3907\ldots, 0.4758\ldots) &\Rightarrow (0.07285\ldots, 0.08208\ldots, 0.26977\ldots)
+\end{align*}
+\item Nej, vi fick inte samma lösning för alla tre.
+\item Vi fick att det tog 5 iterationer för \((0,0,0)\) och för \((1,1,1)\) medan det tog 57 för \((0.3407007110432360, 0.3907070706849901, 0.4758069306448354)\).
+\item Den tredje punkten är väldigt nära mittpunkten av de två nollställena. Betrakta funktionen \(\varphi: \mathbb{R}^3 \to \mathbb{R}^3\) som speglar en punkt genom det (unika planet) som går genom alla sändare. \(\varphi\) preserverar avstånden till alla sändare så \(f(p) = f(\varphi(p))\). Då antalet iterationer det krävs för att komma inom \(\varepsilon\) från ett nollställe till \(f\) är en funktion av \(f\), får vi att en punkt på planet som går genom alla sändare inte kan konvergera till någon av nollställena till \(f\). Den tredje punkten är nära att ligga på planet eller ligger på planet fast numeriska fel gör så att den konvergerar ändå fast då långsamt.
 \end{itemize}
 
 \end{document}

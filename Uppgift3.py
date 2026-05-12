@@ -32,4 +32,3 @@ print_newton(np.array([0.3407007110432360, 0.3907070706849901, 0.475806930644835
 
 print("Medelvärdet av de två lösningarna:")
 print((newton(np.array([0,0,0]))[0] + newton(np.array([1,1,1]))[0])/2)
-    

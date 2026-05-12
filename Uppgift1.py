@@ -20,6 +20,7 @@ two_T_omg = two_params[1]
 if __name__ == "__main__":
     print(f"least square beta: {beta}")
     print(f"opt.minimize beta: {minimize_beta}")
+    print(f"opt.minimize beta och T_tomg: {two_beta}, {two_T_omg}")
     plt.plot(t,T,"k.",label = "Data punkter") 
     # Add/Calculate/Plot Approximations here 
     ts = np.linspace(0, 41)
